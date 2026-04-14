@@ -1,0 +1,25 @@
+# Node
+node_modules/
+dist/
+
+# Env (ignore real ones)
+.env
+.env.*
+
+# Allow example file
+!.env.example
+
+# Logs
+*.log
+
+# Secrets
+secrets/
+*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
