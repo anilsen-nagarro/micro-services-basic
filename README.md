@@ -22,6 +22,7 @@ in docker
     ```bash
     docker compose up --build
 or in local
+    npm install
     npm run dev 
         for all services
 
