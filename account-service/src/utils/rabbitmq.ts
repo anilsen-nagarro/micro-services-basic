@@ -1,8 +1,9 @@
 import amqp from "amqplib";
 import { AccountService } from "../services/account.service";
+import { config } from '../config';
 
 export const consumeCustomerDeleted = async () => {
-  const url = process.env.RABBITMQ_URL || "amqp://rabbitmq:5672";
+  const url = config.rabbitmqUrl;
 
   let retries = 10;
 

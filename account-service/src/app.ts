@@ -17,9 +17,6 @@ connectDB();
 consumeCustomerDeleted();
 
 app.use("/accounts", accountRoutes);
-app.get("/health", (req, res) => {
-  res.json({ status: "OK" });
-});
 app.use(errorHandler);
 
 export default app;

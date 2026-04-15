@@ -1,9 +1,10 @@
 import amqp from "amqplib";
+import { config } from '../config';
 
 let channel: any;
 
 export const connectRabbitMQ = async () => {
-  const url = process.env.RABBITMQ_URL || "amqp://rabbitmq:5672";
+  const url = config.rabbitmqUrl;
 
   let retries = 10;
 

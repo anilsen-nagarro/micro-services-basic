@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { createProxyMiddleware, fixRequestBody } from "http-proxy-middleware";
+import { config } from "../config";
 
 const router = Router();
 
@@ -7,7 +8,7 @@ const router = Router();
 router.use(
   "/customers",
   createProxyMiddleware({
-    target: "http://customer-service:3002/customers",
+    target: config.customerServiceUrl + "/customers",
     changeOrigin: true,
     on: {
       proxyReq: fixRequestBody, // This is the new way to define events in v3
@@ -19,7 +20,7 @@ router.use(
 router.use(
   "/accounts",
   createProxyMiddleware({
-    target: "http://account-service:3001/accounts",
+    target: config.accountServiceUrl + "/accounts",
     changeOrigin: true,
     on: {
       proxyReq: fixRequestBody, // This is the new way to define events in v3

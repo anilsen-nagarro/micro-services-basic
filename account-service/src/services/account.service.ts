@@ -1,12 +1,12 @@
 import { AccountRepository } from "../repositories/account.repository";
 import axios from "axios";
-
+import { config } from '../config';
 export class AccountService {
   private repo = new AccountRepository();
 
   async validateCustomer(customerId: string) {
     const res = await axios.get(
-      `http://customer-service:3002/customers/${customerId}`
+      `${config.customerServiceUrl}/customers/${customerId}`
     );
     return res.data;
   }
